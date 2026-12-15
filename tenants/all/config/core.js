@@ -194,6 +194,14 @@ const config = {
       src: '/files/base/pmmi/all/image/newsletters/pwtoparticlesheader.png',
       attrs: { width: 640 },
     },
+    primaryColor: '#2f6bff',
+    logo: {
+      src: 'https://pmg-designer.s3.amazonaws.com/EmailAssets/PWOutline.png',
+      alt: 'Packaging World',
+      width: 160,
+      height: 53,
+    },
+    headline: 'Top Articles<br>Of The Week.',
     realm: '5d88cedef175132c008b456b',
   },
   'pw-most-popular-soon-to-unengage': {
@@ -202,6 +210,14 @@ const config = {
       src: '/files/base/pmmi/all/image/newsletters/pwtoparticlesheader.png',
       attrs: { width: 640 },
     },
+    primaryColor: '#2f6bff',
+    logo: {
+      src: 'https://pmg-designer.s3.amazonaws.com/EmailAssets/PWOutline.png',
+      alt: 'Packaging World',
+      width: 160,
+      height: 53,
+    },
+    headline: 'Top Articles<br>Of The Week.',
     realm: '5d88cedef175132c008b456b',
   },
   'hcp-most-popular': {
@@ -210,6 +226,14 @@ const config = {
       src: '/files/base/pmmi/all/image/newsletters/hcpTopArticles.png',
       attrs: { width: 640 },
     },
+    primaryColor: '#00B0DE',
+    logo: {
+      src: 'https://pmg-designer.s3.amazonaws.com/EmailAssets/HCPOutline.png',
+      alt: 'Healthcare Packaging',
+      width: 160,
+      height: 53,
+    },
+    headline: 'Trending<br>Stories.',
     realm: '5d88cef7f175132c008b456f',
   },
   'hcp-most-popular-soon-to-unengage': {
@@ -218,6 +242,14 @@ const config = {
       src: '/files/base/pmmi/all/image/newsletters/hcpTopArticles.png',
       attrs: { width: 640 },
     },
+    primaryColor: '#00B0DE',
+    logo: {
+      src: 'https://pmg-designer.s3.amazonaws.com/EmailAssets/HCPOutline.png',
+      alt: 'Healthcare Packaging',
+      width: 160,
+      height: 53,
+    },
+    headline: 'Trending<br>Stories.',
     realm: '5d88cef7f175132c008b456f',
   },
   'oem-most-popular': {
@@ -226,6 +258,14 @@ const config = {
       src: '/files/base/pmmi/all/image/newsletters/oemTopArticles.png',
       attrs: { width: 640 },
     },
+    primaryColor: '#4CB2DB',
+    logo: {
+      src: 'https://pmg-designer.s3.amazonaws.com/EmailAssets/OEMOutline.png',
+      alt: 'OEM Magazine',
+      width: 160,
+      height: 57,
+    },
+    headline: 'Top Articles<br>Of The Week.',
     realm: '5d88cf05f175132c008b4573',
   },
   'oem-most-popular-soon-to-unengage': {
@@ -234,6 +274,14 @@ const config = {
       src: '/files/base/pmmi/all/image/newsletters/oemTopArticles.png',
       attrs: { width: 640 },
     },
+    primaryColor: '#4CB2DB',
+    logo: {
+      src: 'https://pmg-designer.s3.amazonaws.com/EmailAssets/OEMOutline.png',
+      alt: 'OEM Magazine',
+      width: 160,
+      height: 57,
+    },
+    headline: 'Top Articles<br>Of The Week.',
     realm: '5d88cf05f175132c008b4573',
   },
   'pfw-most-popular': {
@@ -242,6 +290,14 @@ const config = {
       src: '/files/base/pmmi/all/image/newsletters/pfwTopArticles.png',
       attrs: { width: 640 },
     },
+    primaryColor: '#2B99FF',
+    logo: {
+      src: 'https://pmg-designer.s3.amazonaws.com/EmailAssets/PFWOutline.png',
+      alt: 'ProFood World',
+      width: 160,
+      height: 62,
+    },
+    headline: 'Top Articles<br>Of The Week.',
     realm: '5d88cf1af175132c008b4577',
   },
   'pfw-most-popular-soon-to-unengage': {
@@ -250,6 +306,14 @@ const config = {
       src: '/files/base/pmmi/all/image/newsletters/pfwTopArticles.png',
       attrs: { width: 640 },
     },
+    primaryColor: '#2B99FF',
+    logo: {
+      src: 'https://pmg-designer.s3.amazonaws.com/EmailAssets/PFWOutline.png',
+      alt: 'ProFood World',
+      width: 160,
+      height: 62,
+    },
+    headline: 'Top Articles<br>Of The Week.',
     realm: '5d88cf1af175132c008b4577',
   },
 };
