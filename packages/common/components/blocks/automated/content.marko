@@ -1,78 +1,56 @@
+import { get } from "@mindful-web/object-path";
 import { getContentUrl } from "@pmmi-media-group/package-common/utils/content-url";
 
-$ const { content } = input;
+$ const { content, newsletterConfig, isLast } = input;
+$ const primaryColor = get(newsletterConfig, "primaryColor");
 
 $ const contentTypeActions = {
   'default': 'Read Article',
   'video': 'Watch Video',
 };
 $ const contentAction = contentTypeActions[content.type] || contentTypeActions.default;
-
 $ const contentUrl = getContentUrl(content, out.global.newsletterDate);
 
-<table class="es-content" cellspacing="0" cellpadding="0" align="center" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;table-layout:fixed !important;width:100%">
+<marko-core-obj-value|{ value: image }| obj=content field="primaryImage" as="object">
   <tr>
-    <td align="center" style="padding:0;margin:0">
-      <table class="es-content-body" cellspacing="0" cellpadding="0" bgcolor="#ffffff" align="center" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;background-color:#FFFFFF;width:640px">
-        <tr>
-          <td align="left" style="padding:0;margin:0;padding-left:40px;padding-right:40px">
-            <table cellpadding="0" cellspacing="0" width="100%" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">
-              <tr>
-                <td align="center" valign="top" style="padding:0;margin:0;width:560px">
-                  <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">
-                    <tr>
-                      <td align="left" style="padding:0;margin:0;padding-bottom:20px">
-                        <h1 style="margin:0;line-height:26.4px;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;font-size:22px;font-style:normal;font-weight:bold;color:#333333">
-                          <strong>$!{content.name}</strong>
-                        </h1>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td align="left" style="padding:0;margin:0;">
-                        <h3 style="margin:0;line-height:21px;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;font-size:14px;font-weight:normal;color:#333333">
-                          $!{content.teaser}
-                        </h3>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td align="left" style="padding:0;margin:0;padding-bottom:10px;padding-top:20px">
-                        <h2 style="margin:0;line-height:18px;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;font-size:18px;font-style:normal;font-weight:bold;color:#333333">
-                          <a href=contentUrl style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#0b5394;font-size:18px;line-height:18px" target="_blank">
-                            ${contentAction} >>
-                          </a>
-                        </h2>
-                      </td>
-                    </tr>
-                  </table>
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
-        <html-comment> Divider line </html-comment>
-        <tr>
-          <td align="left" style="padding:0;margin:0;padding-left:20px;padding-right:20px">
-            <table cellpadding="0" cellspacing="0" width="100%" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">
-              <tr>
-                <td align="center" valign="top" style="padding:0;margin:0;width:600px">
-                  <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">
-                    <tr>
-                      <td align="center" style="padding:20px;margin:0;font-size:0">
-                        <table border="0" width="100%" height="100%" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">
-                          <tr>
-                            <td style="padding:0;margin:0;border-bottom:1px solid #cccccc;background:unset;height:1px;width:100%;margin:0px"></td>
-                          </tr>
-                        </table>
-                      </td>
-                    </tr>
-                  </table>
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
-        <html-comment> Divider line </html-comment>
-      </table>
+    <td bgcolor="#000000" style="background-color:#000000;padding:0;">
+      <a href=contentUrl target="_blank" style="text-decoration:none;">
+        <marko-newsletter-imgix
+          src=image.src
+          alt=image.alt
+          options={ w: 1280, h: 720, fit: "crop", auto: "format,compress", q: 80 }
+          class="fluid-img"
+          attrs={ width: 640, height: 360, border: 0, style: "display:block;border:0;outline:none;text-decoration:none;width:640px;max-width:100%;height:auto;" }
+        />
+      </a>
     </td>
   </tr>
-</table>
+</marko-core-obj-value>
+<tr>
+  <td class="px-pad" bgcolor="#000000" style="background-color:#000000;padding:28px 32px 8px 32px;font-family:Helvetica,Arial,sans-serif;">
+    <a href=contentUrl target="_blank" style="text-decoration:none;color:#fafafa;">
+      <div style="font-family:Helvetica,Arial,sans-serif;font-size:22px;line-height:28px;font-weight:800;color:#fafafa;letter-spacing:-0.3px;mso-line-height-rule:exactly;">
+        $!{content.name}
+      </div>
+    </a>
+  </td>
+</tr>
+<tr>
+  <td class="px-pad" bgcolor="#000000" style="background-color:#000000;padding:14px 32px 20px 32px;font-family:Helvetica,Arial,sans-serif;font-size:15px;line-height:23px;color:#a3a3a3;">
+    $!{content.teaser}
+  </td>
+</tr>
+<tr>
+  <td class="px-pad" bgcolor="#000000" style=`padding:0 32px ${isLast ? 40 : 32}px 32px;font-family:Helvetica,Arial,sans-serif;background-color:#000000;`>
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">
+      <tr>
+        <td bgcolor="#000000" style="background-color:#000000;padding:0 0 4px 0;font-size:13px;line-height:16px;mso-line-height-rule:exactly;">
+          <a href=contentUrl target="_blank" style=`font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:16px;color:${primaryColor};letter-spacing:1.5px;text-transform:uppercase;font-weight:bold;text-decoration:none;`>${contentAction} →</a>
+        </td>
+      </tr>
+      <tr>
+        <td bgcolor=primaryColor height="2" style=`height:2px;line-height:2px;font-size:2px;mso-line-height-rule:exactly;background-color:${primaryColor};`> </td>
+      </tr>
+    </table>
+  </td>
+</tr>

@@ -119,40 +119,67 @@ $ const getMostPopular = async () => {
       <!-- Final render list: scheduled items first, then popular + fallback -->
       $ const maginNodes = [...scheduledNodes, ...ordered];
 
-      <marko-newsletter-root date=date>
+      <marko-newsletter-root date=date attrs={ lang: "en", "xmlns:v": "urn:schemas-microsoft-com:vml", "xmlns:o": "urn:schemas-microsoft-com:office:office" }>
         <@head>
           <!-- Subject line / title is taken from the first article in the newsletter -->
           $ const title = get(maginNodes, "0.name");
           <common-automated-head-block title=title />
         </@head>
-        <@body style="width:100%;font-family:arial, 'helvetica neue', helvetica, sans-serif;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;padding:0;Margin:0">
-          <div dir="ltr" class="es-wrapper-color" lang="en" style="background-color:#F6F6F6">
-            <!--[if gte mso 9]>
-              <v:background xmlns:v="urn:schemas-microsoft-com:vml" fill="t">
-                <v:fill type="tile" color="#f6f6f6"></v:fill>
-              </v:background>
-            <![endif]-->
-            <table class="es-wrapper" width="100%" cellspacing="0" cellpadding="0" role="none" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;padding:0;Margin:0;width:100%;height:100%;background-repeat:repeat;background-position:center top;background-color:#F6F6F6">
-              <tr>
-                <td valign="top" style="padding:0;Margin:0">
+        <@body attrs={ id: "body" } style="margin:0;padding:0;background-color:#f4f4f4;">
+          <html-comment> Stealth Links START </html-comment>
+          <html-comment> p hidden=""><font face="arial" size="2"><a href="https://stage.pmmimediagroup.com/about">https://stage.pmmimediagroup.com/about </a></font></p </html-comment><html-comment> p hidden=""><span style="font-family:arial, font-size: 2px; color: #f5f5f5;"><a href="https://click.pmmimediagroup.com/redirect/22521/72704/omeda:@{encrypted_customer_id}@">PMMI Media Group </a></span></p </html-comment>
+        <html-comment> Stealth Links END </html-comment>
+          <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#f4f4f4" style="background-color:#f4f4f4;">
+            <tr>
+              <td align="center" style="padding:40px 0 0 0;background-color:#f4f4f4;">
 
+                <!--[if mso]>
+                <table role="presentation" width="640" border="0" cellpadding="0" cellspacing="0" align="center"><tr><td>
+                <![endif]-->
+
+                <table role="presentation" class="container dm-black" width="640" border="0" cellpadding="0" cellspacing="0" align="center" bgcolor="#000000" style="width:640px;max-width:640px;background-color:#000000;">
+                  <html-comment> Header START </html-comment>
                   <common-automated-header-block newsletter=newsletter date=date />
+                  <html-comment> Header END </html-comment>
 
-                  <html-comment> Articles </html-comment>
-                  <for|content| of=maginNodes>
+                 
+                <html-comment> Articles </html-comment>
+                <for|content, index| of=maginNodes>
+                  <if(index === 1)>
+                    <html-comment> Horizontal Rule START </html-comment>
+                    <tr>
+                      <td class="px-pad" bgcolor="#000000" style="background-color:#000000;padding:0 32px;">
+                        <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="width:100%;">
+                          <tr><td width="100%" height="1" bgcolor="#262626" style="width:100%;height:1px;line-height:1px;font-size:1px;mso-line-height-rule:exactly;background-color:#262626;"> </td></tr>
+                        </table>
+                      </td>
+                    </tr>
+                    <html-comment> Horizontal Rule END </html-comment>
+                  </if>
+                  <else-if(index === 2)>
+                    <html-comment> Advertisement START </html-comment>
+                    <html-comment> Advertisement END </html-comment>
+                  </else-if>
                     <common-automated-content-block
                       newsletter-config=newsletterConfig
                       content=content
+                      is-last=(index === maginNodes.length - 1)
                     />
                   </for>
+
+                </table>
+                <!--[if mso]>
+                </td></tr></table>
+                <![endif]-->
 
                   <html-comment> Footer Start </html-comment>
                   <common-automated-footer-block />
                   <html-comment> Footer End </html-comment>
-                </td>
-              </tr>
-            </table>
-          </div>
+
+
+              </td>
+            </tr>
+          </table>
         </@body>
       </marko-newsletter-root>
     </marko-web-resolve>
